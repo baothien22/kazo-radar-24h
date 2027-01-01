@@ -1,0 +1,22 @@
+name: Kazo Radar San Tin AI 24h
+on:
+  schedule:
+    - cron: '0 * * * *'
+  workflow_dispatch:
+
+jobs:
+  radar-scan:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Lay ma nguon
+        uses: actions/checkout@v4
+      - name: Cai Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: '3.11'
+      - name: Cai thu vien sieu toc
+        run: pip install -q zstandard xxhash huggingface_hub
+      - name: Chay Radar Quet Toan Cau
+        env:
+          HF_TOKEN: ${{ secrets.HF_TOKEN }}
+        run: python3 v3_radar_ve_tinh_24h.py
