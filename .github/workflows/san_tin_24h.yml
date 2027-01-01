@@ -16,7 +16,9 @@ jobs:
           python-version: '3.11'
       - name: Cai thu vien sieu toc
         run: pip install -q zstandard xxhash huggingface_hub
-      - name: Chay Radar Quet Toan Cau
+      - name: Chay Duc Vu Khi 24h
         env:
           HF_TOKEN: ${{ secrets.HF_TOKEN }}
-        run: python3 v3_radar_ve_tinh_24h.py
+        run: python3 v3_duc_vu_khi_24h.py
+
+          
